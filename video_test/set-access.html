@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seteaza date acces</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <a class="back" href="details.html" aria-label="Back">&#8592;</a>
+    <span class="title">Seteaza date acces</span>
+  </header>
+  <main>
+    <p class="lead">Codul PIN trebuie sa contina intre 6 si 8 cifre</p>
+
+    <div class="field">
+      <label for="user">Introdu alias / utilizator</label>
+      <input id="user" type="text" placeholder="Nume utilizator" autocomplete="off">
+    </div>
+
+    <div class="field">
+      <label for="pin">Seteaza codul PIN</label>
+      <input id="pin" class="masked" type="password" inputmode="numeric" autocomplete="new-password">
+    </div>
+
+    <div class="field">
+      <label for="pin2">Confirma codul PIN</label>
+      <input id="pin2" class="masked" type="password" inputmode="numeric" autocomplete="new-password">
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" type="button">SALVEAZA</button>
+    </div>
+  </main>
+</div>
+</body>
+</html>

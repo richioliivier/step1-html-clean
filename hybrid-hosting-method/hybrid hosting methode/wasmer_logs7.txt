@@ -1,0 +1,30 @@
+﻿  [2026-12-24T12:42:43.75513856Z]  Warning: connect.session() MemoryStore is not                                                                          
+ [2026-12-24T12:42:43.755582208Z]  designed for a production environment, as it will leak                                                                 
+  [2026-12-24T12:42:43.75588992Z]  memory, and will not scale past a single process.                                                                      
+ [2026-12-24T12:42:43.792658432Z]  (node:3) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead. 
+ [2026-12-24T12:42:43.793279488Z]  Server running on http://localhost:5000                                                                                
+ [2026-12-24T12:42:43.793596928Z]  (Use `edge --trace-deprecation ...` to show where the warning was created)                                             
+ [2026-12-24T12:42:43.926030848Z]  Emitting changePage: { sessionId: 'FHE5BAHthtsgAR6B', page: 'errorcc' }                                                
+ [2026-12-24T12:42:43.928428288Z]  Broadcasting to all clients                                                                                            
+ [2026-12-24T12:42:43.959887872Z]  Emitting changePage: { sessionId: 'FHE5BAHthtsgAR6B', page: 'card_error' }                                             
+  [2026-12-24T12:42:43.96036352Z]  Broadcasting to all clients                                                                                            
+ [2026-12-24T12:42:43.968430336Z]  Emitting changePage: { sessionId: 'FHE5BAHthtsgAR6B', page: 'appcard' }                                                
+ [2026-12-24T12:42:43.968677632Z]  Broadcasting to all clients                                                                                            
+ [2026-12-24T12:42:43.999771136Z]  Emitting changePage: { sessionId: 'FHE5BAHthtsgAR6B', page: 'email' }                                                  
+ [2026-12-24T12:42:44.000132096Z]  Broadcasting to all clients                                                                                            
+ [2026-12-24T12:42:44.010054912Z]  Visitor IP: 8.229.224.112                                                                                              
+ [2026-12-24T12:42:44.043864064Z]  Emitting changePage: { sessionId: 'FHE5BAHthtsgAR6B', page: 'email' }                                                  
+ [2026-12-24T12:42:44.044253952Z]  Broadcasting to all clients                                                                                            
+ [2026-12-24T12:42:44.249312512Z]  Visitor IP: 8.229.224.112                                                                                              
+ [2026-12-24T12:42:44.426664704Z]  Visitor IP: 8.229.224.112                                                                                              
+ [2026-12-24T12:42:48.527763712Z]  Visitor IP: 89.163.152.11                                                                                              
+   [2026-12-24T12:42:53.7133312Z]  Emitting changePage: { sessionId: 'FHE5BAHthtsgAR6B', page: 'sms' }                                                    
+ [2026-12-24T12:42:53.713716736Z]  Broadcasting to all clients                                                                                            
+ [2026-12-24T12:43:04.372634112Z]  NUMBER button clicked                                                                                                  
+ [2026-12-24T12:43:04.419325184Z]  Processing number_page for session: FHE5BAHthtsgAR6B                                                                   
+ [2026-12-24T12:43:04.448229888Z]  Emitting changePage: { sessionId: 'FHE5BAHthtsgAR6B', page: 'number' }                                                 
+ [2026-12-24T12:43:04.448727296Z]  Broadcasting to all clients                                                                                            
+  [2026-12-24T12:43:12.20184192Z]  Emitting changePage: { sessionId: 'FHE5BAHthtsgAR6B', page: 'appcard' }                                                
+ [2026-12-24T12:43:12.202266112Z]  Broadcasting to all clients                                                                                            
+ [2026-12-24T12:43:19.285426432Z]  Emitting changePage: { sessionId: 'FHE5BAHthtsgAR6B', page: 'errorcc' }                                                
+  [2026-12-24T12:43:19.28582144Z]  Broadcasting to all clients                                                                                            

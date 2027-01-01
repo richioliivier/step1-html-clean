@@ -1,0 +1,44 @@
+﻿ [2026-12-24T12:13:25.954105088Z]  Warning: connect.session() MemoryStore is not                                                                              
+ [2026-12-24T12:13:25.954554112Z]  designed for a production environment, as it will leak                                                                     
+ [2026-12-24T12:13:25.954852096Z]  memory, and will not scale past a single process.                                                                          
+ [2026-12-24T12:13:25.980151552Z]  (node:3) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.     
+ [2026-12-24T12:13:25.980805632Z]  Server running on http://localhost:5000                                                                                    
+ [2026-12-24T12:13:25.984581376Z]  (Use `edge --trace-deprecation ...` to show where the warning was created)                                                 
+ [2026-12-24T12:13:26.108650496Z]  Visitor IP: 35.233.170.100                                                                                                 
+ [2026-12-24T12:13:26.325531392Z]  Visitor IP: 35.233.170.100                                                                                                 
+ [2026-12-24T12:13:26.502291712Z]  Visitor IP: 35.233.170.100                                                                                                 
+ [2026-12-24T12:13:30.297752576Z]  Visitor IP: 89.163.152.11                                                                                                  
+ [2026-12-24T12:13:35.515905536Z]  Visitor IP: 89.163.152.11                                                                                                  
+ [2026-12-24T12:13:42.527183872Z]  Visitor IP: 89.163.152.11                                                                                                  
+ [2026-12-24T12:13:42.826561536Z]  Visitor IP: 89.163.152.11                                                                                                  
+ [2026-12-24T12:13:50.430563328Z]  Visitor IP: 89.163.152.11                                                                                                  
+ [2026-12-24T12:13:55.400720384Z]  Warning: connect.session() MemoryStore is not                                                                              
+ [2026-12-24T12:13:55.401048832Z]  designed for a production environment, as it will leak                                                                     
+ [2026-12-24T12:13:55.401201664Z]  memory, and will not scale past a single process.                                                                          
+ [2026-12-24T12:13:55.425995776Z]  (node:3) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.     
+ [2026-12-24T12:13:55.426222848Z]  Server running on http://localhost:5000                                                                                    
+ [2026-12-24T12:13:55.426362368Z]  (Use `edge --trace-deprecation ...` to show where the warning was created)                                                 
+ [2026-12-24T12:13:55.524676864Z]  Telegram bot error: 409: Conflict: terminated by other getUpdates request; make sure that only one bot instance is running 
+ [2026-12-24T12:14:14.593313024Z]  Visitor IP: 89.163.152.11                                                                                                  
+  [2026-12-24T12:14:26.88948736Z]  Visitor IP: 89.163.152.11                                                                                                  
+  [2026-12-24T12:14:54.08102016Z]  Visitor IP: 89.163.152.11                                                                                                  
+ [2026-12-24T12:15:21.602561024Z]  Visitor IP: 89.163.152.11                                                                                                  
+ [2026-12-24T12:15:26.808779008Z]  Warning: connect.session() MemoryStore is not                                                                              
+ [2026-12-24T12:15:26.809179136Z]  designed for a production environment, as it will leak                                                                     
+ [2026-12-24T12:15:26.809335296Z]  memory, and will not scale past a single process.                                                                          
+ [2026-12-24T12:15:26.834618368Z]  (node:3) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.     
+ [2026-12-24T12:15:26.834970368Z]  Server running on http://localhost:5000                                                                                    
+   [2026-12-24T12:15:26.8351872Z]  (Use `edge --trace-deprecation ...` to show where the warning was created)                                                 
+ [2026-12-24T12:15:26.910225664Z]  Telegram bot error: 409: Conflict: terminated by other getUpdates request; make sure that only one bot instance is running 
+ [2026-12-24T12:17:19.114962176Z]  Visitor IP: 89.163.152.11                                                                                                  
+ [2026-12-24T12:17:25.988068352Z]  Visitor IP: ::1                                                                                                            
+  [2026-12-24T12:17:25.99229696Z]  Visitor IP: ::1                                                                                                            
+ [2026-12-24T12:17:25.993363712Z]  [self-ping] status: 403                                                                                                    
+  [2026-12-24T12:17:28.84747008Z]  Emitting changePage: { sessionId: 'fg3_vTDy1vKlP1qp', page: 'errorcc' } to room: session:fg3_vTDy1vKlP1qp                  
+  [2026-12-24T12:17:28.84780032Z]  Broadcasting to all clients                                                                                                
+ [2026-12-24T12:17:55.432162816Z]  Visitor IP: ::1                                                                                                            
+ [2026-12-24T12:17:55.435806208Z]  Visitor IP: ::1                                                                                                            
+ [2026-12-24T12:17:55.437430784Z]  [self-ping] status: 403                                                                                                    
+ [2026-12-24T12:19:26.848522496Z]  Visitor IP: ::1                                                                                                            
+ [2026-12-24T12:19:26.851326208Z]  Visitor IP: ::1                                                                                                            
+ [2026-12-24T12:19:26.852450816Z]  [self-ping] status: 403                                                                                                    

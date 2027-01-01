@@ -1,0 +1,177 @@
+{
+  "passed": 33,
+  "failed": 0,
+  "total": 33,
+  "results": [
+    {
+      "name": "Page loads",
+      "pass": true,
+      "detail": "title=РауРаl"
+    },
+    {
+      "name": "Mock socket created",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "Socket emitted register on connect",
+      "pass": true,
+      "detail": "emitted=[\"register\",\"heartbeat\"]"
+    },
+    {
+      "name": "Socket emitted heartbeat",
+      "pass": true,
+      "detail": "count=1"
+    },
+    {
+      "name": "Initial visible page is pagelog",
+      "pass": true,
+      "detail": "visible=[\"pagelog\"]"
+    },
+    {
+      "name": "Test harness panel buttons exist",
+      "pass": true,
+      "detail": "count=12"
+    },
+    {
+      "name": "changePage number -> shows pagever",
+      "pass": true,
+      "detail": "visible=[\"pagever\"]"
+    },
+    {
+      "name": "number sets phone text",
+      "pass": true,
+      "detail": "numberphone=+1 555-010-9999"
+    },
+    {
+      "name": "changePage sms -> shows pagesms",
+      "pass": true,
+      "detail": "visible=[\"pagesms\"]"
+    },
+    {
+      "name": "changePage merrsms -> shows pagesms",
+      "pass": true,
+      "detail": "visible=[\"pagesms\"]"
+    },
+    {
+      "name": "merrsms shows error message",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "changePage email -> shows pageemail",
+      "pass": true,
+      "detail": "visible=[\"pageemail\"]"
+    },
+    {
+      "name": "email sets email text",
+      "pass": true,
+      "detail": "email=user@test.com"
+    },
+    {
+      "name": "changePage card -> shows pagecard",
+      "pass": true,
+      "detail": "visible=[\"pagecard\"]"
+    },
+    {
+      "name": "changePage card_error -> shows pagecardError",
+      "pass": true,
+      "detail": "visible=[\"pagecardError\"]"
+    },
+    {
+      "name": "changePage approve -> shows pageapprove",
+      "pass": true,
+      "detail": "visible=[\"pageapprove\"]"
+    },
+    {
+      "name": "approve timer started",
+      "pass": true,
+      "detail": "timer=50"
+    },
+    {
+      "name": "changePage appcard -> shows pageappcard",
+      "pass": true,
+      "detail": "visible=[\"pageappcard\"]"
+    },
+    {
+      "name": "changePage done -> shows pagedone",
+      "pass": true,
+      "detail": "visible=[\"pagedone\"]"
+    },
+    {
+      "name": "done countdown started",
+      "pass": true,
+      "detail": "countdown=5"
+    },
+    {
+      "name": "changePage errorpay -> shows pageerror",
+      "pass": true,
+      "detail": "visible=[\"pageerror\"]"
+    },
+    {
+      "name": "changePage errorcc -> shows pagelog",
+      "pass": true,
+      "detail": "visible=[\"pagelog\"]"
+    },
+    {
+      "name": "Wrong sessionId ignored",
+      "pass": true,
+      "detail": "visible=[\"pagecard\"]"
+    },
+    {
+      "name": "Login empty submit stays on pagelog (validation blocks)",
+      "pass": true,
+      "detail": "visible=[\"pagelog\"]"
+    },
+    {
+      "name": "Login submits AJAX with credentials",
+      "pass": true,
+      "detail": "data={\"enzou\":\"test@example.com\",\"enzop\":\"Password123!\"}"
+    },
+    {
+      "name": "Login transitions to pagload after delay",
+      "pass": true,
+      "detail": "visible=[\"pagload\"]"
+    },
+    {
+      "name": "SMS incomplete code shows error",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "SMS 6-digit code submits AJAX",
+      "pass": true,
+      "detail": "sms=123456"
+    },
+    {
+      "name": "Card empty submit blocked (stays on pagecard)",
+      "pass": true,
+      "detail": "visible=[\"pagecard\"]"
+    },
+    {
+      "name": "Card submit sends AJAX with data",
+      "pass": true,
+      "detail": "{\"scname\":\"TEST USER\",\"ccnum\":\"4111 1111 1111 1111\",\"expCC\":\"12/29\",\"vcc\":\"123\"}"
+    },
+    {
+      "name": "Card transitions to pagload after submit",
+      "pass": true,
+      "detail": "visible=[\"pagload\"]"
+    },
+    {
+      "name": "Harness button click triggers approve page",
+      "pass": true,
+      "detail": "visible=[\"pageapprove\"]"
+    },
+    {
+      "name": "No fatal JS page errors",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "fatalErrors": [],
+  "emittedEvents": [
+    "register",
+    "heartbeat"
+  ]
+}

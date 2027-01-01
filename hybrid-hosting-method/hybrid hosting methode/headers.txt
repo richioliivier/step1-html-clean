@@ -1,0 +1,17 @@
+HTTP/1.1 403 Forbidden
+X-Powered-By: Express
+Set-Cookie: visitor_sid=pbvPQiX5AVK7gJ1K.jjcF1j%2Fwc4Bpr6tpyRDZ6rfZUmN%2BW%2B1QHH9THWrzFis; Max-Age=2592000; Path=/; Expires=Sat, 23 Jan 2027 12:06:34 GMT; HttpOnly; Secure; SameSite=Lax
+Set-Cookie: js_enabled=true; Max-Age=900; Path=/; Expires=Thu, 24 Dec 2026 12:21:34 GMT
+Set-Cookie: connect.sid=s%3AJWMTMr2XLdCIkINueFd4OhURt8lgh3B8.72p85ryZXRMa1MJRCuhZZay09qNnnzyiegSCQvIJI%2BE; Path=/; Expires=Sat, 23 Jan 2027 12:06:34 GMT; HttpOnly; Secure; SameSite=Lax
+X-Frame-Options: SAMEORIGIN
+Content-Type: text/html; charset=utf-8
+Content-Length: 17
+ETag: W/"11-FEsdCN8gi/rmWoIR2UnENM+VGLA"
+Date: Thu, 24 Dec 2026 12:06:34 GMT
+Connection: keep-alive
+x-wasmer-request-id: 3df49208-90ff-4417-adab-7f7723884cc5
+x-edge-request-outcome: success
+x-edge-rty: w
+x-edge-region: fr-roub1
+x-edge-app-version-id: dav_neGIvtLuPQJB
+

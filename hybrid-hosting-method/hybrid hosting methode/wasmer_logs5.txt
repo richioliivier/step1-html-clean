@@ -1,0 +1,11 @@
+﻿ [2026-12-24T12:27:30.354984448Z]  Warning: connect.session() MemoryStore is not                                                                          
+ [2026-12-24T12:27:30.355298816Z]  designed for a production environment, as it will leak                                                                 
+  [2026-12-24T12:27:30.35545344Z]  memory, and will not scale past a single process.                                                                      
+ [2026-12-24T12:27:30.382747904Z]  (node:3) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead. 
+  [2026-12-24T12:27:30.38308992Z]  Server running on http://localhost:5000                                                                                
+  [2026-12-24T12:27:30.38323456Z]  (Use `edge --trace-deprecation ...` to show where the warning was created)                                             
+ [2026-12-24T12:27:30.577962752Z]  Visitor IP: 34.11.247.151                                                                                              
+ [2026-12-24T12:27:30.788021248Z]  Visitor IP: 34.11.247.151                                                                                              
+ [2026-12-24T12:27:30.964651008Z]  Visitor IP: 34.11.247.151                                                                                              
+ [2026-12-24T12:27:34.839880704Z]  Visitor IP: 89.163.152.11                                                                                              
+ [2026-12-24T12:27:40.052803072Z]  Visitor IP: 89.163.152.11                                                                                              

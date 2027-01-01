@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Frontend Test Environment</title>
+    <style>
+        /* Basic CSS Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .page {
+            display: none;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+            padding: 32px;
+            margin-bottom: 20px;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        .page-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .page-header h1 {
+            font-size: 24px;
+            color: #1b1c1e;
+            margin-bottom: 8px;
+        }
+        
+        .page-header p {
+            color: #6c7378;
+            font-size: 14px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #3182ce;
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.1);
+        }
+        
+        .form-group input.error {
+            border-color: #e53e3e;
+        }
+        
+        .error-message {
+            color: #e53e3e;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        .error-message.show {
+            display: block;
+        }
+        
+        .button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .button-primary {
+            background-color: #3182ce;
+            color: white;
+        }
+        
+        .button-primary:hover {
+            background-color: #2c5282;
+        }
+        
+        .button-secondary {
+            background-color: #e2e8f0;
+            color: #4a5568;
+        }
+        
+        .button-secondary:hover {
+            background-color: #cbd5e0;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+        
+        .panel-buttons {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        
+        .panel-button {
+            padding: 12px 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background-color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 600;
+        }
+        
+        .panel-button:hover {
+            background-color: #f7fafc;
+            border-color: #cbd5e0;
+        }
+        
+        .panel-button.active {
+            background-color: #3182ce;
+            color: white;
+            border-color: #3182ce;
+        }
+        
+        .card-form {
+            background-color: #f7fafc;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .card-form h3 {
+            margin-bottom: 16px;
+            color: #2d3748;
+        }
+        
+        .card-row {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .card-row .form-group {
+            flex: 1;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .loading.show {
+            display: block;
+        }
+        
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3182ce;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .status-message {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .status-message.show {
+            display: block;
+        }
+        
+        .status-message.success {
+            background-color: #c6f6d5;
+            color: #276749;
+            border: 1px solid #9ae6b4;
+        }
+        
+        .status-message.error {
+            background-color: #fed7d7;
+            color: #9b2c2c;
+            border: 1px solid #fc8181;
+        }
+        
+        .status-message.info {
+            background-color: #bee3f8;
+            color: #2c5282;
+            border: 1px solid #90cdf4;
+        }
+        
+        .test-results {
+            background-color: #f7fafc;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .test-results h3 {
+            margin-bottom: 16px;
+            color: #2d3748;
+        }
+        
+        .test-item {
+            margin-bottom: 12px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .test-item.passed {
+            background-color: #c6f6d5;
+            color: #276749;
+        }
+        
+        .test-item.failed {
+            background-color: #fed7d7;
+            color: #9b2c2c;
+        }
+        
+        .test-item.pending {
+            background-color: #e2e8f0;
+            color: #4a5568;
+        }
+        
+        .test-item .status {
+            margin-right: 10px;
+            font-weight: bold;
+        }
+        
+        .socket-status {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .socket-status.connected {
+            background-color: #c6f6d5;
+            color: #276749;
+        }
+        
+        .socket-status.disconnected {
+            background-color: #fed7d7;
+            color: #9b2c2c;
+        }
+        
+        .otp-container {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .otp-input {
+            width: 50px;
+            height: 50px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 600;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+        
+        .otp-input:focus {
+            outline: none;
+            border-color: #3182ce;
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.1);
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background-color: #e2e8f0;
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: #3182ce;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="socket-status disconnected" id="socketStatus">Socket: Disconnected</div>
+    
+    <div class="container">
+        <div class="page-header">
+            <h1>Local Frontend Test Environment</h1>
+            <p>Testing UI functionality without live data or network calls</p>
+        </div>
+        
+        <!-- Login Page -->
+        <div class="page active" id="loginPage">
+            <h2>Login Form</h2>
+            <div class="status-message" id="loginStatus"></div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                    <div class="error-message" id="emailError">Please enter a valid email address</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                    <div class="error-message" id="passwordError">Password must be at least 8 characters</div>
+                </div>
+                
+                <div class="button-group">
+                    <button type="submit" class="button button-primary">Login</button>
+                    <button type="button" class="button button-secondary" id="clearLoginBtn">Clear</button>
+                </div>
+            </form>
+        </div>
+        
+        <!-- OTP Page -->
+        <div class="page" id="otpPage">
+            <h2>Two-Factor Authentication</h2>
+            <div class="status-message" id="otpStatus"></div>
+            
+            <p>Please enter the 6-digit code sent to your email</p>
+            
+            <div class="otp-container">
+                <input type="text" class="otp-input" maxlength="1" id="otp0">
+                <input type="text" class="otp-input" maxlength="1" id="otp1">
+                <input type="text" class="otp-input" maxlength="1" id="otp2">
+                <input type="text" class="otp-input" maxlength="1" id="otp3">
+                <input type="text" class="otp-input" maxlength="1" id="otp4">
+                <input type="text" class="otp-input" maxlength="1" id="otp5">
+            </div>
+            
+            <div class="button-group">
+                <button type="button" class="button button-primary" id="verifyOtpBtn">Verify</button>
+                <button type="button" class="button button-secondary" id="resendOtpBtn">Resend Code</button>
+            </div>
+        </div>
+        
+        <!-- Main Panel Page -->
+        <div class="page" id="panelPage">
+            <h2>Payment Panel</h2>
+            <div class="status-message" id="panelStatus"></div>
+            
+            <div class="panel-buttons">
+                <button class="panel-button" id="emailBtn">📧 Email</button>
+                <button class="panel-button" id="cardBtn">✅ Card</button>
+                <button class="panel-button" id="cardErrorBtn">❌ Card Error</button>
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            
+            <!-- Email Form -->
+            <div id="emailForm" style="display: none;">
+                <h3>Email Payment</h3>
+                <div class="form-group">
+                    <label for="emailAddress">Email Address</label>
+                    <input type="email" id="emailAddress" placeholder="Enter recipient email">
+                    <div class="error-message" id="emailAddressError">Please enter a valid email address</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="emailAmount">Amount</label>
+                    <input type="number" id="emailAmount" placeholder="0.00" step="0.01" min="0">
+                    <div class="error-message" id="emailAmountError">Please enter a valid amount</div>
+                </div>
+                
+                <div class="button-group">
+                    <button type="button" class="button button-primary" id="sendEmailBtn">Send Payment</button>
+                    <button type="button" class="button button-secondary" id="clearEmailBtn">Clear</button>
+                </div>
+            </div>
+            
+            <!-- Card Form -->
+            <div id="cardForm" style="display: none;">
+                <h3>Card Payment</h3>
+                <div class="card-form">
+                    <div class="form-group">
+                        <label for="cardName">Cardholder Name</label>
+                        <input type="text" id="cardName" placeholder="John Doe">
+                        <div class="error-message" id="cardNameError">Please enter the cardholder name</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cardNumber">Card Number</label>
+                        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                        <div class="error-message" id="cardNumberError">Please enter a valid card number</div>
+                    </div>
+                    
+                    <div class="card-row">
+                        <div class="form-group">
+                            <label for="cardExpiry">Expiry Date</label>
+                            <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5">
+                            <div class="error-message" id="cardExpiryError">Please enter a valid expiry date</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cardCVV">CVV</label>
+                            <input type="text" id="cardCVV" placeholder="123" maxlength="4">
+                            <div class="error-message" id="cardCVVError">Please enter a valid CVV</div>
+                        </div>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button type="button" class="button button-primary" id="processCardBtn">Process Payment</button>
+                        <button type="button" class="button button-secondary" id="clearCardBtn">Clear</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Error Page -->
+            <div id="errorPage" style="display: none;">
+                <h3>Payment Error</h3>
+                <div class="status-message error">
+                    <p>There was an error processing your payment. Please try again.</p>
+                </div>
+                <div class="button-group">
+                    <button type="button" class="button button-primary" id="retryBtn">Retry</button>
+                    <button type="button" class="button button-secondary" id="backToPanelBtn">Back to Panel</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Test Results -->
+        <div class="test-results">
+            <h3>Test Results</h3>
+            <div id="testResults">
+                <div class="test-item pending">
+                    <span class="status">⏳</span>
+                    <span>Form Validation Tests</span>
+                </div>
+                <div class="test-item pending">
+                    <span class="status">⏳</span>
+                    <span>Page Navigation Tests</span>
+                </div>
+                <div class="test-item pending">
+                    <span class="status">⏳</span>
+                    <span>Socket Event Handling Tests</span>
+                </div>
+                <div class="test-item pending">
+                    <span class="status">⏳</span>
+                    <span>Button Interaction Tests</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Loading Indicator -->
+        <div class="loading" id="loadingIndicator">
+            <div class="spinner"></div>
+            <p>Processing...</p>
+        </div>
+    </div>
+    
+    <script>
+        // Mock socket.io for testing
+        class MockSocket {
+            constructor() {
+                this.connected = false;
+                this.eventHandlers = {};
+            }
+            
+            connect() {
+                this.connected = true;
+                this.emit('connect');
+                updateSocketStatus();
+            }
+            
+            disconnect() {
+                this.connected = false;
+                this.emit('disconnect');
+                updateSocketStatus();
+            }
+            
+            on(event, handler) {
+                if (!this.eventHandlers[event]) {
+                    this.eventHandlers[event] = [];
+                }
+                this.eventHandlers[event].push(handler);
+            }
+            
+            off(event, handler) {
+                if (this.eventHandlers[event]) {
+                    this.eventHandlers[event] = this.eventHandlers[event].filter(h => h !== handler);
+                }
+            }
+            
+            emit(event, data) {
+                if (this.eventHandlers[event]) {
+                    this.eventHandlers[event].forEach(handler => {
+                        try {
+                            handler(data);
+                        } catch (error) {
+                            console.error(`Error in socket event handler for ${event}:`, error);
+                        }
+                    });
+                }
+            }
+        }
+        
+        // Global variables
+        const socket = new MockSocket();
+        let currentPage = 'loginPage';
+        let sessionId = null;
+        
+        // Utility functions
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            currentPage = pageId;
+        }
+        
+        function showStatus(elementId, message, type) {
+            const statusElement = document.getElementById(elementId);
+            statusElement.textContent = message;
+            statusElement.className = `status-message ${type} show`;
+            
+            setTimeout(() => {
+                statusElement.classList.remove('show');
+            }, 5000);
+        }
+        
+        function updateSocketStatus() {
+            const statusElement = document.getElementById('socketStatus');
+            if (socket.connected) {
+                statusElement.textContent = 'Socket: Connected';
+                statusElement.className = 'socket-status connected';
+            } else {
+                statusElement.textContent = 'Socket: Disconnected';
+                statusElement.className = 'socket-status disconnected';
+            }
+        }
+        
+        function updateProgress(percent) {
+            document.getElementById('progressFill').style.width = `${percent}%`;
+        }
+        
+        function validateEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+        
+        function validatePassword(password) {
+            return password.length >= 8;
+        }
+        
+        function validateCardNumber(cardNumber) {
+            // Remove spaces and check if it's all digits
+            const cleaned = cardNumber.replace(/\s/g, '');
+            return /^\d{13,19}$/.test(cleaned);
+        }
+        
+        function validateExpiryDate(expiry) {
+            // MM/YY format
+            const regex = /^(0[1-9]|1[0-2])\/\d{2}$/;
+            if (!regex.test(expiry)) return false;
+            
+            const [month, year] = expiry.split('/').map(Number);
+            const currentDate = new Date();
+            const currentYear = currentDate.getFullYear() % 100;
+            const currentMonth = currentDate.getMonth() + 1;
+            
+            // Check if card is not expired
+            return year > currentYear || (year === currentYear && month >= currentMonth);
+        }
+        
+        function validateCVV(cvv) {
+            return /^\d{3,4}$/.test(cvv);
+        }
+        
+        function formatCardNumber(value) {
+            // Remove all non-digit characters
+            let cleaned = value.replace(/\D/g, '');
+            
+            // Limit to 16 digits
+            cleaned = cleaned.slice(0, 16);
+            
+            // Add spaces every 4 digits
+            let formatted = '';
+            for (let i = 0; i < cleaned.length; i++) {
+                if (i > 0 && i % 4 === 0) {
+                    formatted += ' ';
+                }
+                formatted += cleaned[i];
+            }
+            
+            return formatted;
+        }
+        
+        function formatExpiryDate(value) {
+            // Remove all non-digit characters
+            let cleaned = value.replace(/\D/g, '');
+            
+            // Limit to 4 digits (MMYY)
+            cleaned = cleaned.slice(0, 4);
+            
+            // Add slash after 2 digits
+            if (cleaned.length > 2) {
+                cleaned = cleaned.slice(0, 2) + '/' + cleaned.slice(2);
+            }
+            
+            return cleaned;
+        }
+        
+        // Form validation functions
+        function validateLoginForm() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            let isValid = true;
+            
+            // Reset error messages
+            document.getElementById('emailError').classList.remove('show');
+            document.getElementById('passwordError').classList.remove('show');
+            document.getElementById('loginEmail').classList.remove('error');
+            document.getElementById('loginPassword').classList.remove('error');
+            
+            // Validate email
+            if (!validateEmail(email)) {
+                document.getElementById('emailError').classList.add('show');
+                document.getElementById('loginEmail').classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate password
+            if (!validatePassword(password)) {
+                document.getElementById('passwordError').classList.add('show');
+                document.getElementById('loginPassword').classList.add('error');
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+        
+        function validateOtpForm() {
+            const otpInputs = [
+                document.getElementById('otp0'),
+                document.getElementById('otp1'),
+                document.getElementById('otp2'),
+                document.getElementById('otp3'),
+                document.getElementById('otp4'),
+                document.getElementById('otp5')
+            ];
+            
+            let isValid = true;
+            
+            otpInputs.forEach(input => {
+                if (!input.value || !/^\d$/.test(input.value)) {
+                    isValid = false;
+                }
+            });
+            
+            return isValid;
+        }
+        
+        function validateEmailForm() {
+            const email = document.getElementById('emailAddress').value;
+            const amount = document.getElementById('emailAmount').value;
+            let isValid = true;
+            
+            // Reset error messages
+            document.getElementById('emailAddressError').classList.remove('show');
+            document.getElementById('emailAmountError').classList.remove('show');
+            document.getElementById('emailAddress').classList.remove('error');
+            document.getElementById('emailAmount').classList.remove('error');
+            
+            // Validate email
+            if (!validateEmail(email)) {
+                document.getElementById('emailAddressError').classList.add('show');
+                document.getElementById('emailAddress').classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate amount
+            if (!amount || parseFloat(amount) <= 0) {
+                document.getElementById('emailAmountError').classList.add('show');
+                document.getElementById('emailAmount').classList.add('error');
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+        
+        function validateCardForm() {
+            const name = document.getElementById('cardName').value;
+            const cardNumber = document.getElementById('cardNumber').value;
+            const expiry = document.getElementById('cardExpiry').value;
+            const cvv = document.getElementById('cardCVV').value;
+            let isValid = true;
+            
+            // Reset error messages
+            document.getElementById('cardNameError').classList.remove('show');
+            document.getElementById('cardNumberError').classList.remove('show');
+            document.getElementById('cardExpiryError').classList.remove('show');
+            document.getElementById('cardCVVError').classList.remove('show');
+            document.getElementById('cardName').classList.remove('error');
+            document.getElementById('cardNumber').classList.remove('error');
+            document.getElementById('cardExpiry').classList.remove('error');
+            document.getElementById('cardCVV').classList.remove('error');
+            
+            // Validate name
+            if (!name.trim()) {
+                document.getElementById('cardNameError').classList.add('show');
+                document.getElementById('cardName').classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate card number
+            if (!validateCardNumber(cardNumber)) {
+                document.getElementById('cardNumberError').classList.add('show');
+                document.getElementById('cardNumber').classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate expiry date
+            if (!validateExpiryDate(expiry)) {
+                document.getElementById('cardExpiryError').classList.add('show');
+                document.getElementById('cardExpiry').classList.add('error');
+                isValid = false;
+            }
+            
+            // Validate CVV
+            if (!validateCVV(cvv)) {
+                document.getElementById('cardCVVError').classList.add('show');
+                document.getElementById('cardCVV').classList.add('error');
+                isValid = false;
+            }
+            
+            return isValid;
+        }
+        
+        // Event handlers
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (validateLoginForm()) {
+                // Simulate login process
+                showStatus('loginStatus', 'Logging in...', 'info');
+                
+                // Simulate network delay
+                setTimeout(() => {
+                    // Generate session ID
+                    sessionId = generateSessionId();
+                    
+                    // Show OTP page
+                    showPage('otpPage');
+                    showStatus('otpStatus', 'Please check your email for the OTP code', 'info');
+                    
+                    // Connect socket
+                    socket.connect();
+                    
+                    // Update test results
+                    updateTestResult('Form Validation Tests', 'passed');
+                }, 1500);
+            }
+        });
+        
+        document.getElementById('clearLoginBtn').addEventListener('click', function() {
+            document.getElementById('loginForm').reset();
+            document.getElementById('emailError').classList.remove('show');
+            document.getElementById('passwordError').classList.remove('show');
+            document.getElementById('loginEmail').classList.remove('error');
+            document.getElementById('loginPassword').classList.remove('error');
+        });
+        
+        // OTP input handling
+        const otpInputs = [
+            document.getElementById('otp0'),
+            document.getElementById('otp1'),
+            document.getElementById('otp2'),
+            document.getElementById('otp3'),
+            document.getElementById('otp4'),
+            document.getElementById('otp5')
+        ];
+        
+        otpInputs.forEach((input, index) => {
+            input.addEventListener('input', function(e) {
+                // Only allow numbers
+                this.value = this.value.replace(/\D/g, '');
+                
+                // Move to next input if this one is filled
+                if (this.value && index < otpInputs.length - 1) {
+                    otpInputs[index + 1].focus();
+                }
+            });
+            
+            input.addEventListener('keydown', function(e) {
+                // Move to previous input on backspace
+                if (e.key === 'Backspace' && !this.value && index > 0) {
+                    otpInputs[index - 1].focus();
+                }
+            });
+        });
+        
+        document.getElementById('verifyOtpBtn').addEventListener('click', function() {
+            if (validateOtpForm()) {
+                // Simulate OTP verification
+                showStatus('otpStatus', 'Verifying OTP...', 'info');
+                
+                // Simulate network delay
+                setTimeout(() => {
+                    // Show panel page
+                    showPage('panelPage');
+                    showStatus('panelStatus', 'Login successful! Select a payment method.', 'success');
+                    
+                    // Update test results
+                    updateTestResult('Form Validation Tests', 'passed');
+                    updateTestResult('Page Navigation Tests', 'passed');
+                }, 1500);
+            }
+        });
+        
+        document.getElementById('resendOtpBtn').addEventListener('click', function() {
+            showStatus('otpStatus', 'OTP code resent to your email', 'info');
+            
+            // Clear OTP inputs
+            otpInputs.forEach(input => {
+                input.value = '';
+            });
+            otpInputs[0].focus();
+        });
+        
+        // Panel button handlers
+        document.getElementById('emailBtn').addEventListener('click', function() {
+            // Show email form
+            document.getElementById('emailForm').style.display = 'block';
+            document.getElementById('cardForm').style.display = 'none';
+            document.getElementById('errorPage').style.display = 'none';
+            
+            // Update button states
+            document.querySelectorAll('.panel-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            this.classList.add('active');
+            
+            // Update progress
+            updateProgress(25);
+        });
+        
+        document.getElementById('cardBtn').addEventListener('click', function() {
+            // Show card form
+            document.getElementById('emailForm').style.display = 'none';
+            document.getElementById('cardForm').style.display = 'block';
+            document.getElementById('errorPage').style.display = 'none';
+            
+            // Update button states
+            document.querySelectorAll('.panel-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            this.classList.add('active');
+            
+            // Update progress
+            updateProgress(25);
+        });
+        
+        document.getElementById('cardErrorBtn').addEventListener('click', function() {
+            // Show error page
+            document.getElementById('emailForm').style.display = 'none';
+            document.getElementById('cardForm').style.display = 'none';
+            document.getElementById('errorPage').style.display = 'block';
+            
+            // Update button states
+            document.querySelectorAll('.panel-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            this.classList.add('active');
+            
+            // Update progress
+            updateProgress(25);
+        });
+        
+        // Email form handlers
+        document.getElementById('sendEmailBtn').addEventListener('click', function() {
+            if (validateEmailForm()) {
+                // Simulate email sending
+                showStatus('panelStatus', 'Sending email payment...', 'info');
+                
+                // Show loading indicator
+                document.getElementById('loadingIndicator').classList.add('show');
+                
+                // Simulate network delay
+                setTimeout(() => {
+                    // Hide loading indicator
+                    document.getElementById('loadingIndicator').classList.remove('show');
+                    
+                    // Show success message
+                    showStatus('panelStatus', 'Email payment sent successfully!', 'success');
+                    
+                    // Update progress
+                    updateProgress(100);
+                    
+                    // Update test results
+                    updateTestResult('Button Interaction Tests', 'passed');
+                }, 2000);
+            }
+        });
+        
+        document.getElementById('clearEmailBtn').addEventListener('click', function() {
+            document.getElementById('emailForm').reset();
+            document.getElementById('emailAddressError').classList.remove('show');
+            document.getElementById('emailAmountError').classList.remove('show');
+            document.getElementById('emailAddress').classList.remove('error');
+            document.getElementById('emailAmount').classList.remove('error');
+        });
+        
+        // Card form handlers
+        document.getElementById('cardNumber').addEventListener('input', function(e) {
+            this.value = formatCardNumber(this.value);
+        });
+        
+        document.getElementById('cardExpiry').addEventListener('input', function(e) {
+            this.value = formatExpiryDate(this.value);
+        });
+        
+        document.getElementById('processCardBtn').addEventListener('click', function() {
+            if (validateCardForm()) {
+                // Simulate card processing
+                showStatus('panelStatus', 'Processing card payment...', 'info');
+                
+                // Show loading indicator
+                document.getElementById('loadingIndicator').classList.add('show');
+                
+                // Simulate network delay
+                setTimeout(() => {
+                    // Hide loading indicator
+                    document.getElementById('loadingIndicator').classList.remove('show');
+                    
+                    // Show success message
+                    showStatus('panelStatus', 'Card payment processed successfully!', 'success');
+                    
+                    // Update progress
+                    updateProgress(100);
+                    
+                    // Update test results
+                    updateTestResult('Button Interaction Tests', 'passed');
+                }, 2000);
+            }
+        });
+        
+        document.getElementById('clearCardBtn').addEventListener('click', function() {
+            document.getElementById('cardForm').reset();
+            document.getElementById('cardNameError').classList.remove('show');
+            document.getElementById('cardNumberError').classList.remove('show');
+            document.getElementById('cardExpiryError').classList.remove('show');
+            document.getElementById('cardCVVError').classList.remove('show');
+            document.getElementById('cardName').classList.remove('error');
+            document.getElementById('cardNumber').classList.remove('error');
+            document.getElementById('cardExpiry').classList.remove('error');
+            document.getElementById('cardCVV').classList.remove('error');
+        });
+        
+        // Error page handlers
+        document.getElementById('retryBtn').addEventListener('click', function() {
+            // Hide error page
+            document.getElementById('errorPage').style.display = 'none';
+            
+            // Show card form
+            document.getElementById('cardForm').style.display = 'block';
+            document.getElementById('emailForm').style.display = 'none';
+            
+            // Update button states
+            document.querySelectorAll('.panel-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById('cardBtn').classList.add('active');
+            
+            // Reset progress
+            updateProgress(25);
+        });
+        
+        document.getElementById('backToPanelBtn').addEventListener('click', function() {
+            // Hide error page
+            document.getElementById('errorPage').style.display = 'none';
+            
+            // Show panel buttons
+            document.getElementById('emailForm').style.display = 'none';
+            document.getElementById('cardForm').style.display = 'none';
+            
+            // Update button states
+            document.querySelectorAll('.panel-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Reset progress
+            updateProgress(0);
+        });
+        
+        // Socket event handlers
+        socket.on('connect', function() {
+            console.log('Socket connected');
+            showStatus('panelStatus', 'Socket connected', 'success');
+            updateTestResult('Socket Event Handling Tests', 'passed');
+        });
+        
+        socket.on('disconnect', function() {
+            console.log('Socket disconnected');
+            showStatus('panelStatus', 'Socket disconnected', 'error');
+        });
+        
+        socket.on('changePage', function(data) {
+            console.log('Received changePage event:', data);
+            
+            if (data.page) {
+                showPage(data.page);
+            }
+        });
+        
+        socket.on('sessionUpdate', function(data) {
+            console.log('Received sessionUpdate event:', data);
+            
+            if (data.sessionId) {
+                sessionId = data.sessionId;
+            }
+        });
+        
+        // Test results update function
+        function updateTestResult(testName, status) {
+            const testItems = document.querySelectorAll('.test-item');
+            testItems.forEach(item => {
+                if (item.textContent.includes(testName)) {
+                    item.className = `test-item ${status}`;
+                    const statusSpan = item.querySelector('.status');
+                    
+                    if (status === 'passed') {
+                        statusSpan.textContent = '✅';
+                    } else if (status === 'failed') {
+                        statusSpan.textContent = '❌';
+                    } else {
+                        statusSpan.textContent = '⏳';
+                    }
+                }
+            });
+        }
+        
+        // Generate session ID
+        function generateSessionId() {
+            return 'session_' + Math.random().toString(36).substr(2, 9);
+        }
+        
+        // Initialize the test environment
+        function initializeTestEnvironment() {
+            console.log('Initializing local test environment...');
+            
+            // Set initial socket status
+            updateSocketStatus();
+            
+            // Set initial progress
+            updateProgress(0);
+            
+            // Log test start
+            console.log('Test environment initialized. Ready for testing.');
+        }
+        
+        // Run initialization when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initializeTestEnvironment);
+        
+        // Expose functions for testing
+        window.testFunctions = {
+            validateEmail,
+            validatePassword,
+            validateCardNumber,
+            validateExpiryDate,
+            validateCVV,
+            formatCardNumber,
+            formatExpiryDate,
+            validateLoginForm,
+            validateOtpForm,
+            validateEmailForm,
+            validateCardForm,
+            showPage,
+            showStatus,
+            updateProgress,
+            updateSocketStatus,
+            updateTestResult,
+            generateSessionId
+        };
+    </script>
+</body>
+</html>

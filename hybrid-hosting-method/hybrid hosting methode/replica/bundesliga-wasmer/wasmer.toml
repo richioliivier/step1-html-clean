@@ -1,0 +1,22 @@
+[package]
+name = "ceconlinero/bundesliga-2"
+version = "0.2.0"
+description = "Bundesliga Express/Socket.IO app on Wasmer Edge (Edge.js / WASI)"
+entrypoint = "node"
+
+[dependencies]
+# Verified on registry.wasmer.io: wasmer/edgejs-quickjs 0.2.5 exposes
+# commands edge, node, npm, pnpm backed by the WASI module "edge".
+"wasmer/edgejs-quickjs" = "=0.2.5"
+
+[fs]
+"/app" = "."
+
+[[command]]
+name = "node"
+module = "wasmer/edgejs-quickjs:edge"
+runner = "wasi"
+
+[command.annotations.wasi]
+main-args = ["/app/start.cjs"]
+env = ["HOME=/tmp", "NODE_ENV=production"]

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detalii client</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <a class="back" href="index.html" aria-label="Back">&#8592;</a>
+    <span class="title">Activeaza</span>
+  </header>
+  <main>
+    <p class="lead">Prin completarea campurilor de mai jos, poti solicita reactivarea pe acelasi numar de telefon, fie ca esti client persoana fizica sau juridica</p>
+
+    <div class="field">
+      <label for="ctype">Alege tipul de client</label>
+      <select id="ctype">
+        <option>Persoana fizica</option>
+        <option>Persoana juridica</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="c1">Introdu primele 6 cifre din seria cardului activ</label>
+      <input id="c1" type="text" inputmode="numeric" autocomplete="off">
+    </div>
+
+    <div class="field">
+      <label for="c2">Introdu ultimele 4 cifre din seria cardului activ</label>
+      <input id="c2" type="text" inputmode="numeric" autocomplete="off">
+    </div>
+
+    <div class="field">
+      <label for="cnp">Introdu CNP</label>
+      <input id="cnp" type="text" inputmode="numeric" autocomplete="off">
+    </div>
+
+    <div class="field">
+      <label for="phone">Introdu numarul de telefon</label>
+      <input id="phone" type="tel" autocomplete="off">
+    </div>
+
+    <div class="actions">
+      <a class="btn ghost" href="index.html">Anulare</a>
+      <a class="btn primary" href="set-access.html">Continua</a>
+    </div>
+  </main>
+</div>
+</body>
+</html>
