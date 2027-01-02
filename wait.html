@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ro" dir="ro">
+<head>
+  <meta charset="utf-8">
+  <title>CEC Bank - Așteptare</title>
+  <link href="step1_output/styles.css" rel="stylesheet"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+</head>
+<body>
+  <header id="login-header">
+    <div class="container">
+      <div class="site-branding">
+        <h1 class="site-logo">
+          <a href="https://www.cec.ro/" target="_blank" title="CEC Bank Romania">
+            CEC Bank Romania
+          </a>
+        </h1>
+      </div>
+    </div>
+    <ul class="main-nav">
+      <li><a class="active" href="#"><i class="icon-login"></i> Conectare</a></li>
+      <li><a href="#"><i class="icon-contact"></i> Contact</a></li>
+      <li><a href="#"><i class="icon-exchange"></i> Schimb valutar</a></li>
+      <li><a href="#"><i class="icon-pin"></i> Retea</a></li>
+      <li><a href="#"><i class="icon-catalogue"></i> Produse</a></li>
+      <li><a href="#"><i class="icon-eye"></i> Demo</a></li>
+      <li><a href="#"><i class="icon-question"></i> FAQ</a></li>
+    </ul>
+  </header>
+  <main class="login-main" style="padding-top: 160px; padding-bottom: 60px;">
+    <div class="login-content">
+      <div class="col-left">
+        <div style="text-align: center; padding: 60px 20px;">
+          <div style="width: 80px; height: 80px; margin: 0 auto 20px; background: #e6e6e6; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+            <span style="font-size: 40px; color: #b9cc5f;">⏳</span>
+          </div>
+          <h2 style="color: #2b2a32; text-align: center; margin-bottom: 10px;">Așteptăm încă...</h2>
+          <p style="color: #666666; text-align: center; font-size: 15px; margin-bottom: 30px;">Procesăm cererea dumneavoastră</p>
+          <div style="width: 50%; margin: 0 auto; height: 8px; background: #d6d6d6; border-radius: 4px; overflow: hidden;">
+            <div style="width: 0%; height: 100%; background: #b9cc5f; transition: width 0.5s ease;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-right">
+        <div class="login-box" style="background: #f5f7fa; padding: 30px; border-radius: 4px; height: fit-content;">
+          <h3 style="text-align: center; color: #2b2a32; margin-bottom: 25px;">Status tranzacție</h3>
+          <p style="color: #666666; line-height: 1.8; text-align: center;">
+            Tranzacția ta este în proces. Vă rugăm să așteptați completarea operațiunii.
+          </p>
+          <div class="status-card">
+            <p style="color: #545D66; line-height: 1.6; margin: 0 0 15px 0;">Status:</p>
+            <p style="color: #b9cc5f; font-weight: 700; font-size: 18px; text-align: center; margin: 15px 0;">PROCESAND</p>
+            <p style="color: #666666; line-height: 1.6; text-align: center; font-size: 13px; margin: 0;">Estimat completare: <span style="color: #004818;">30 secunde</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer class="login-footer">
+    <div style="position: absolute; bottom: 15px; right: 10px; width: 100%;">
+      <p style="margin: 0; font-family: Verdana, sans-serif; font-size: 13px; color: #666666;">
+        © 2027 CEC Bank. Toate drepturile rezervate.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Simulate form completion - redirect to done after 5 seconds
+    setTimeout(function() {
+      window.location.href = 'done.html';
+    }, 5000);
+  </script>
+</body>
+</html>
