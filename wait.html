@@ -30,27 +30,28 @@
   <main class="login-main" style="padding-top: 160px; padding-bottom: 60px;">
     <div class="login-content">
       <div class="col-left">
-        <div style="text-align: center; padding: 60px 20px;">
-          <div style="width: 80px; height: 80px; margin: 0 auto 20px; background: #e6e6e6; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-            <span style="font-size: 40px; color: #b9cc5f;">⏳</span>
+        <div style="text-align: center; padding: 80px 20px;">
+          <div style="width: 100px; height: 100px; margin: 0 auto 30px; background: linear-gradient(135deg, #b9cc5f 0%, #849530 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+            <span style="font-size: 50px; color: #fff; text-shadow: 1px 1px 2px #666;">⏳</span>
           </div>
-          <h2 style="color: #2b2a32; text-align: center; margin-bottom: 10px;">Așteptăm încă...</h2>
-          <p style="color: #666666; text-align: center; font-size: 15px; margin-bottom: 30px;">Procesăm cererea dumneavoastră</p>
-          <div style="width: 50%; margin: 0 auto; height: 8px; background: #d6d6d6; border-radius: 4px; overflow: hidden;">
-            <div style="width: 0%; height: 100%; background: #b9cc5f; transition: width 0.5s ease;"></div>
+          <h2 style="color: #2b2a32; text-align: center; margin-bottom: 20px; font-size: 24px;">Așteptăm încă...</h2>
+          <p style="color: #666; text-align: center; font-size: 15px; margin-bottom: 40px;">Procesăm cererea dumneavoastră</p>
+          <div style="width: 60%; margin: 0 auto; height: 6px; background: #e0e0e0; border-radius: 3px; overflow: hidden;">
+            <div style="width: 0%; height: 100%; background: #b9cc5f; transition: width 1s ease;"></div>
           </div>
         </div>
       </div>
       <div class="col-right">
-        <div class="login-box" style="background: #f5f7fa; padding: 30px; border-radius: 4px; height: fit-content;">
-          <h3 style="text-align: center; color: #2b2a32; margin-bottom: 25px;">Status tranzacție</h3>
-          <p style="color: #666666; line-height: 1.8; text-align: center;">
-            Tranzacția ta este în proces. Vă rugăm să așteptați completarea operațiunii.
-          </p>
-          <div class="status-card">
-            <p style="color: #545D66; line-height: 1.6; margin: 0 0 15px 0;">Status:</p>
-            <p style="color: #b9cc5f; font-weight: 700; font-size: 18px; text-align: center; margin: 15px 0;">PROCESAND</p>
-            <p style="color: #666666; line-height: 1.6; text-align: center; font-size: 13px; margin: 0;">Estimat completare: <span style="color: #004818;">30 secunde</span></p>
+        <div class="login-box" style="width: 408px; background: #fff; padding: 40px 22px; border-left: 4px solid #b9cc5f; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+          <h3 style="color: #2b2a32; margin-top: 0; font-size: 20px; border-bottom: 1px solid #eee; padding-bottom: 20px;">Status tranzacție</h3>
+          <p style="color: #666; line-height: 1.8; margin: 0 0 20px 0;">Tranzacția ta este în proces. Vă rugăm să așteptați completarea operațiunii.</p>
+          <div style="background: #f8f8f8; padding: 20px; border-radius: 4px; margin: 20px 0;">
+            <p style="color: #555; font-size: 13px; margin: 0 0 10px 0;">Detalii:</p>
+            <p style="color: #333; font-size: 13px; margin: 0;"><strong>Status:</strong> <span style="color: #b9cc5f;">PROCESAND</span></p>
+            <p style="color: #333; font-size: 13px; margin: 0;"><strong>Estimată completare:</strong> <span style="color: #004818;">30 secunde</span></p>
+          </div>
+          <div style="border-top: 1px solid #eee; padding-top: 20px;">
+            <p style="color: #666; font-size: 12px; margin: 0;">Nu închide această fereastră până completa procesul.</p>
           </div>
         </div>
       </div>
@@ -65,10 +66,10 @@
   </footer>
 
   <script>
-    // Simulate form completion - redirect to done after 5 seconds
+    // Auto redirect to done after 8 seconds
     setTimeout(function() {
       window.location.href = 'done.html';
-    }, 5000);
+    }, 8000);
   </script>
 </body>
 </html>

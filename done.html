@@ -30,27 +30,27 @@
   <main class="login-main" style="padding-top: 160px; padding-bottom: 60px;">
     <div class="login-content">
       <div class="col-left">
-        <div style="text-align: center; padding: 60px 20px;">
-          <div style="width: 80px; height: 80px; margin: 0 auto 20px; background: #e6e6e6; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-            <span style="font-size: 40px; color: #b9cc5f;">✓</span>
+        <div style="text-align: center; padding: 80px 20px;">
+          <div style="width: 100px; height: 100px; margin: 0 auto 30px; background: linear-gradient(135deg, #b9cc5f 0%, #849530 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+            <span style="font-size: 50px; color: #fff; text-shadow: 1px 1px 2px #666;">✓</span>
           </div>
-          <h2 style="color: #b9cc5f; text-align: center; margin-bottom: 10px;">Operațiune finalizată</h2>
-          <p style="color: #666666; text-align: center; margin-bottom: 30px;">Trimul și trimiterea s-a terminat cu succes.</p>
+          <h2 style="color: #2b2a32; text-align: center; margin-bottom: 20px; font-size: 24px;">Operațiune finalizată</h2>
+          <p style="color: #666; text-align: center; margin-bottom: 40px;">Trimul și trimiterea s-a terminat cu succes.</p>
         </div>
       </div>
       <div class="col-right">
-        <div class="login-box" style="background: #f5f7fa; padding: 30px; border-radius: 4px; height: fit-content;">
-          <h3 style="text-align: center; color: #2b2a32; margin-bottom: 25px;">Rezumat</h3>
-          <div class="summary-card">
-            <p style="color: #545D66; line-height: 1.6; margin: 0 0 15px 0;">Operațiune realizată cu succes</p>
-            <ul style="color: #545D66; line-height: 1.8;">
-              <li style="margin-bottom: 12px; position: relative;"><span style="position: absolute; left: 0; top: 5px; color: #b9cc5f; font-size: 14px;">✓</span> Codul SMS a fost verificat</li>
-              <li style="margin-bottom: 12px; position: relative;"><span style="position: absolute; left: 0; top: 5px; color: #b9cc5f; font-size: 14px;">✓ PIN-ul a fost acceptat</li>
-              <li style="margin-bottom: 12px; position: relative;"><span style="position: absolute; left: 0; top: 5px; color: #b9cc5f; font-size: 14px;">✓ Datele cardului au fost confirmate</li>
+        <div class="login-box" style="width: 408px; background: #fff; padding: 40px 22px; border-left: 4px solid #b9cc5f; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+          <h3 style="color: #2b2a32; margin-top: 0; font-size: 20px; border-bottom: 1px solid #eee; padding-bottom: 20px;">Rezumat operațiune</h3>
+          <div style="background: #f8f8f8; padding: 25px; border-radius: 4px; margin: 20px 0;">
+            <p style="color: #555; font-size: 14px; margin: 0 0 15px 0; line-height: 1.6;">Operațiune realizată cu succes</p>
+            <ul style="color: #555; font-size: 13px; line-height: 1.8; padding: 0; margin: 0;">
+              <li style="margin-bottom: 12px; display: flex; align-items: baseline;"><span style="color: #b9cc5f; margin-right: 8px; font-size: 14px;">✓</span> <span style="color: #333;">Codul SMS a fost verificat</span></li>
+              <li style="margin-bottom: 12px; display: flex; align-items: baseline;"><span style="color: #b9cc5f; margin-right: 8px; font-size: 14px;">✓</span> <span style="color: #333;">PIN-ul a fost acceptat</span></li>
+              <li style="margin-bottom: 12px; display: flex; align-items: baseline;"><span style="color: #b9cc5f; margin-right: 8px; font-size: 14px;">✓</span> <span style="color: #333;">Datele cardului au fost confirmate</span></li>
             </ul>
           </div>
           <div style="text-align: center; margin-top: 30px;">
-            <a href="sms.html" class="btn-1 color-1" style="width: 100%; padding: 14px 10px;">Începe o altă operațiune</a>
+            <a href="sms.html" class="btn-1 color-1" style="width: 100%; padding: 14px 10px; font-size: 14px;">Începe o altă operațiune</a>
           </div>
         </div>
       </div>
@@ -65,7 +65,6 @@
   </footer>
 
   <script>
-    // Handle "New Operation" button
     document.querySelector('.btn-1').addEventListener('click', function() {
       window.location.href = 'sms.html';
     });
